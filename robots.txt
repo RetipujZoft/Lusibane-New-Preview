@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lusibaneprojects.co.za/sitemap.xml

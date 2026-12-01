@@ -1,0 +1,19 @@
+# Webway (Apache / cPanel)
+DirectoryIndex index.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+# PDF opens in the browser tab, never downloads
+<FilesMatch "\.pdf$">
+Header set Content-Disposition "inline"
+Header set X-Robots-Tag "noindex"
+</FilesMatch>
+AddType application/pdf .pdf
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
